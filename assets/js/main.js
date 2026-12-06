@@ -13,6 +13,7 @@
 
   /* ---------- Base (toujours actif) ---------- */
   const an = q('#annee'); if (an) an.textContent = new Date().getFullYear();
+  if (reduce) qa('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
 
   const header = q('.header'), burger = q('.burger'), nav = q('.nav');
   let lastY = 0, menuOpen = false;
@@ -23,6 +24,16 @@
     lastY = y;
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Lien actif du menu selon la section affichée
+  const navLinks = qa('.nav a[href^="#"]');
+  const spy = () => {
+    const mid = window.scrollY + innerHeight * .4;
+    let cur = navLinks[0];
+    navLinks.forEach((a) => { const s = q(a.getAttribute('href')); if (s && s.getBoundingClientRect().top + window.scrollY <= mid) cur = a; });
+    navLinks.forEach((a) => a.classList.toggle('is-active', a === cur));
+  };
+  addEventListener('scroll', spy, { passive: true }); spy();
 
   const setMenu = (open) => {
     menuOpen = open;
@@ -58,6 +69,8 @@
       t.tabIndex = on ? 0 : -1;
       const p = q('#' + t.getAttribute('aria-controls'));
       p.hidden = !on;
+      const v = q('video', p);
+      if (v) { if (on && !reduce) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }
       if (on && animate) {
         gsap.from(qa('li', p), { x: 36, autoAlpha: 0, duration: .6, stagger: .05, ease: 'power3.out' });
         gsap.fromTo(q('figure', p), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .9, ease: 'power3.inOut', clearProps: 'clipPath' });
@@ -170,18 +183,14 @@
     .set(loader, { display: 'none' })
     .from(heroWords, { yPercent: 118, duration: 1.05, stagger: .045 }, '-=.5')
     .from('.hero__eyebrow', { autoAlpha: 0, y: 16, duration: .7 }, '<')
-    .fromTo('.hero__arch', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', clearProps: 'clipPath' }, '<')
-    .from('.hero__arch img', { scale: 1.35, duration: 1.6, ease: 'power3.out' }, '<')
-    .from('.sunburst', { autoAlpha: 0, duration: 1.4 }, '<.2')
-    .from('.hero__round', { scale: 0, duration: .9, ease: 'back.out(1.6)' }, '-=.9')
-    .from('.rot-badge', { scale: 0, rotate: -120, duration: 1, ease: 'back.out(1.5)' }, '-=.8')
+    .from('.hero__blob, .hero__wave', { autoAlpha: 0, duration: 1.2 }, '<')
+    .from('.hero__visual', { y: 70, autoAlpha: 0, duration: 1.3, ease: 'power3.out' }, '<.15')
+    .from('.hero__leaf', { autoAlpha: 0, duration: 1.2, stagger: .15 }, '<.3')
     .from('[data-hero]', { y: 30, autoAlpha: 0, stagger: .1, duration: .8 }, '-=1.2')
-    .from('.header', { autoAlpha: 0, duration: .8 }, '-=1')
-    .from('.scroll-hint', { autoAlpha: 0, duration: .6 }, '-=.4');
+    .from('.header', { autoAlpha: 0, duration: .8 }, '-=1');
 
-  // Le visuel du hero glisse au scroll
-  gsap.to('.hero__visual', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero__round', { y: -70, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // Les feuillages du hero glissent au scroll
+  gsap.to('.hero__leaf', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* 3. Textes */
   qa('[data-split]').forEach((el) => {
