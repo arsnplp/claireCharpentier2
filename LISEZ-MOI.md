@@ -29,6 +29,6 @@ Les images en noir et blanc passent en couleur au survol : il suffit d'enlever l
 ## À valider avec Claire
 - Tarif (70 € chien et chat), adresse du cabinet et lien de prise de rendez-vous : repris de son site actuel.
 - Délai de rendez-vous d'environ six semaines : affiché dans la FAQ et le contact.
-- Textes de la partie « Conseils aux maîtres » (signes repris de son site, conseils avant et après séance rédigés).
+- Textes de la partie « Conseils pour vous et votre animal » (signes repris de son site, conseils avant et après séance rédigés).
 - SIRET et hébergeur dans `mentions-legales.html`.
 - Nom de domaine : le site déclare `https://osteopathe-canin-equin-felin.fr/` (canonical, sitemap, robots, données structurées). À changer partout si le domaine change.
