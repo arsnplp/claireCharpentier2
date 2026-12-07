@@ -185,12 +185,8 @@
     .from('.hero__eyebrow', { autoAlpha: 0, y: 16, duration: .7 }, '<')
     .from('.hero__blob, .hero__wave', { autoAlpha: 0, duration: 1.2 }, '<')
     .from('.hero__visual', { y: 70, autoAlpha: 0, duration: 1.3, ease: 'power3.out' }, '<.15')
-    .from('.hero__leaf', { autoAlpha: 0, duration: 1.2, stagger: .15 }, '<.3')
     .from('[data-hero]', { y: 30, autoAlpha: 0, stagger: .1, duration: .8 }, '-=1.2')
     .from('.header', { autoAlpha: 0, duration: .8 }, '-=1');
-
-  // Les feuillages du hero glissent au scroll
-  gsap.to('.hero__leaf', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* 3. Textes */
   qa('[data-split]').forEach((el) => {

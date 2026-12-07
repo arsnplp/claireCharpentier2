@@ -104,7 +104,7 @@ html:not(.js) .loader{display:none}
 }
 
 /* ---------- Hero ---------- */
-.hero{--h-fond:#F9F4EA;--h-sauge:#C5D0B4;--h-trait:#9DAE88;position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--h-fond);color:var(--foret);padding:clamp(6.5rem,17vh,11rem) 0 clamp(5rem,12vh,8rem)}
+.hero{--h-fond:#F9F4EA;--h-sauge:#C5D0B4;position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--h-fond);color:var(--foret);padding:clamp(6.5rem,17vh,11rem) 0 clamp(5rem,12vh,8rem)}
 .hero__grid{width:100%;padding-inline:clamp(1.25rem,5.85vw,6.2rem)}
 .hero__text{width:min(100%,58%)}
 .hero h1{font-weight:400}
@@ -117,9 +117,6 @@ html:not(.js) .loader{display:none}
 .hero__link:hover{background-size:0 1.5px;background-position:100% 100%}
 .hero__blob{position:absolute;right:0;bottom:0;width:50.2%;height:87%;fill:var(--h-sauge);z-index:-2}
 .hero__wave{position:absolute;left:0;bottom:0;width:38%;height:12.5%;fill:var(--h-sauge);z-index:-2}
-.hero__leaf{position:absolute;color:var(--h-trait);z-index:-1;overflow:visible}
-.hero__leaf--a{left:1.5%;top:4.5%;width:clamp(4.5rem,8.6vw,9rem);aspect-ratio:2/3;transform:rotate(52deg)}
-.hero__leaf--b{left:40%;bottom:-3%;width:clamp(7rem,15.5vw,16.5rem);aspect-ratio:2/3;transform:rotate(16deg);transform-origin:20% 100%}
 .hero__visual{position:absolute;right:4.4%;bottom:-3.5%;height:96.5%;aspect-ratio:854/1254;z-index:-1;pointer-events:none}
 .hero__visual img{width:100%;height:100%;object-fit:contain;object-position:bottom}
 @media (min-width:901px) and (max-aspect-ratio:3/2){
@@ -134,8 +131,6 @@ html:not(.js) .loader{display:none}
   .hero__visual{position:relative;right:auto;bottom:auto;height:auto;width:min(78%,360px);margin:2.5rem auto 0}
   .hero__blob{width:100%;height:min(74vw,340px)}
   .hero__wave{display:none}
-  .hero__leaf--a{display:none}
-  .hero__leaf--b{left:auto;right:-1rem;bottom:auto;top:44%;width:6rem;opacity:.7}
 }
 
 /* ---------- Marquee ---------- */
@@ -219,8 +214,7 @@ html:not(.js) .loader{display:none}
 .espece figure{aspect-ratio:3/4;box-shadow:0 0 0 8px var(--creme),0 0 0 9.5px var(--foret);margin:9px}
 .espece h3{font:400 clamp(1.8rem,3vw,2.6rem)/1.1 var(--serif);margin-top:1.6rem}
 .espece p{max-width:32ch;margin:.7rem auto 0;color:rgba(26,31,27,.78)}
-.espece__prix{white-space:nowrap;color:var(--terra)}
-.espece__prix::before{content:"·";margin:0 .35em 0 .15em;color:rgba(26,31,27,.35)}
+.espece .espece__prix{margin-top:.5rem;color:var(--encre)}
 @media (max-width:800px){
   .animaux__grid{grid-template-columns:1fr;max-width:400px;margin-inline:auto}
   .espece--mid{margin-top:0}
